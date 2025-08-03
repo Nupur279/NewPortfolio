@@ -1,0 +1,111 @@
+-- Drop existing DB if needed
+DROP DATABASE IF EXISTS pfDB;
+CREATE DATABASE pfDB;
+USE pfDB;
+
+-- Stock table
+CREATE TABLE stock (
+    stock_symbol CHAR(20) PRIMARY KEY,
+    company_name VARCHAR(100) NOT NULL,
+    sector VARCHAR(50) NOT NULL
+);
+
+-- Transaction table
+CREATE TABLE transaction (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    stock_symbol CHAR(20),
+    type ENUM('BUY', 'SELL') NOT NULL,
+    qty INT NOT NULL,
+    cost DECIMAL(10,2) NOT NULL,
+    transaction_datetime DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (stock_symbol) REFERENCES stock(stock_symbol)
+);
+
+-- Portfolio table
+CREATE TABLE portfolio (
+    stock_symbol CHAR(20),
+    purchase_datetime DATETIME,
+    transaction_id INT,
+    qty INT NOT NULL CHECK (qty >= 0),
+    PRIMARY KEY (stock_symbol, purchase_datetime),
+    FOREIGN KEY (stock_symbol) REFERENCES stock(stock_symbol),
+    FOREIGN KEY (transaction_id) REFERENCES transaction(id)
+);
+
+-- Insert 50 stocks
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('RELIANCE', 'Reliance Industries', 'Energy');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('TCS', 'Tata Consultancy Services', 'IT');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('INFY', 'Infosys', 'IT');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HDFCBANK', 'HDFC Bank', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ICICIBANK', 'ICICI Bank', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('KOTAKBANK', 'Kotak Mahindra Bank', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('LT', 'Larsen & Toubro', 'Industrials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SBIN', 'State Bank of India', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('AXISBANK', 'Axis Bank', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ITC', 'ITC Limited', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BAJFINANCE', 'Bajaj Finance', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HINDUNILVR', 'Hindustan Unilever', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('MARUTI', 'Maruti Suzuki', 'Automobile');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ASIANPAINT', 'Asian Paints', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SUNPHARMA', 'Sun Pharmaceuticals', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('NESTLEIND', 'Nestle India', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ULTRACEMCO', 'UltraTech Cement', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('WIPRO', 'Wipro', 'IT');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('TECHM', 'Tech Mahindra', 'IT');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('POWERGRID', 'Power Grid Corporation', 'Utilities');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('COALINDIA', 'Coal India', 'Energy');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('TITAN', 'Titan Company', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('NTPC', 'NTPC Limited', 'Utilities');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ONGC', 'Oil and Natural Gas Corporation', 'Energy');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HCLTECH', 'HCL Technologies', 'IT');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BPCL', 'Bharat Petroleum', 'Energy');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('INDUSINDBK', 'IndusInd Bank', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('JSWSTEEL', 'JSW Steel', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('TATASTEEL', 'Tata Steel', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('EICHERMOT', 'Eicher Motors', 'Automobile');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('M&M', 'Mahindra & Mahindra', 'Automobile');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BAJAJ-AUTO', 'Bajaj Auto', 'Automobile');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('GRASIM', 'Grasim Industries', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HDFCLIFE', 'HDFC Life Insurance', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SBILIFE', 'SBI Life Insurance', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BAJAJFINSV', 'Bajaj Finserv', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('CIPLA', 'Cipla', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DIVISLAB', 'Divi's Laboratories', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DRREDDY', 'Dr. Reddy's Labs', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ADANIENT', 'Adani Enterprises', 'Conglomerate');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ADANIPORTS', 'Adani Ports', 'Logistics');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HEROMOTOCO', 'Hero MotoCorp', 'Automobile');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SHREECEM', 'Shree Cement', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BRITANNIA', 'Britannia Industries', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HINDALCO', 'Hindalco Industries', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('UPL', 'UPL Limited', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SBICARD', 'SBI Cards', 'Financials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('VEDL', 'Vedanta', 'Materials');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DABUR', 'Dabur India', 'Consumer Goods');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('GAIL', 'GAIL India', 'Energy');
+
+-- INSERT statements for transaction table (12 transactions)
+INSERT INTO transaction (id, stock_symbol, type, qty, cost, transaction_datetime) VALUES
+(1, 'RELIANCE', 'BUY', 15, 2850.50, '2017-03-15 10:30:00'),
+(2, 'INFY', 'BUY', 25, 1205.75, '2018-07-22 14:15:00'),
+(3, 'TCS', 'BUY', 12, 3420.00, '2019-01-10 09:45:00'),
+(4, 'HDFCBANK', 'BUY', 8, 890.25, '2019-09-18 11:20:00'),
+(5, 'ICICIBANK', 'BUY', 20, 4567.80, '2020-05-14 13:10:00'),
+(6, 'MARUTI', 'BUY', 6, 1876.40, '2021-11-03 16:25:00'),
+(7, 'TATASTEEL', 'BUY', 18, 2234.60, '2022-02-28 10:50:00'),
+(8, 'WIPRO', 'SELL', 10, 756.30, '2022-08-12 15:30:00'),
+(9, 'TITAN', 'BUY', 15, 3890.20, '2023-04-07 12:40:00'),
+(10, 'SUNPHARMA', 'BUY', 22, 1654.85, '2023-10-19 09:15:00'),
+(11, 'BAJFINANCE', 'BUY', 10, 2987.45, '2024-06-25 14:55:00'),
+(12, 'ASIANPAINT', 'BUY', 8, 1432.70, '2025-01-18 11:05:00');
+
+-- INSERT statements for portfolio table (8 holdings - 1 per company)
+INSERT INTO portfolio (stock_symbol, purchase_datetime, transaction_id, qty) VALUES
+('RELIANCE', '2017-03-15 10:30:00', 1, 15),
+('INFY', '2018-07-22 14:15:00', 2, 25),
+('TCS', '2019-01-10 09:45:00', 3, 12),
+('HDFCBANK', '2019-09-18 11:20:00', 4, 8),
+('ICICIBANK', '2020-05-14 13:10:00', 5, 20),
+('MARUTI', '2021-11-03 16:25:00', 6, 6),
+('TATASTEEL', '2022-02-28 10:50:00', 7, 18),
+('BAJFINANCE', '2024-06-25 14:55:00', 11, 10);
