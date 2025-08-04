@@ -4,7 +4,7 @@ require('dotenv').config();
 const logger = require('morgan');
 
 
-const portfolioRouter = require('./routes/portfolio');
+const {router:portfolioRouter} = require('./routes/portfolio');
 const transactionRouter = require('./routes/transaction');
 const chartRouter = require('./routes/chart');
 
