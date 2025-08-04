@@ -85,6 +85,7 @@ router.get('/details', async function(req, res) {
     res.status(500).json({ error: 'Failed to fetch portfolio data' });
   }
 });
+
 router.get('/InPortfolio/:stockSymbol', async function(req, res) {
     const stockSymbol = req.params.stockSymbol;
     try {
