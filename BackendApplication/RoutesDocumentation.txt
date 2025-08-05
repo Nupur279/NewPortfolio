@@ -1,0 +1,167 @@
+API Documentation
+
+Base URL: http://localhost:3000
+
+---
+
+Chart Routes (chart.js)
+
+GET /portfolioChart
+Description: Fetches portfolio growth data over time.
+Request Parameters: None.
+Response:
+  Success:
+    {
+      "success": true,
+      "data": [
+        ["2025-08-01", 10000],
+        ["2025-08-02", 10500]
+      ],
+      "metadata": {
+        "totalDataPoints": 2,
+        "dateRange": {
+          "start": "2025-08-01",
+          "end": "2025-08-02"
+        },
+        "currentValue": 10500,
+        "totalStocks": 5,
+        "totalTransactions": 10,
+        "stocksWithData": 5
+      }
+    }
+  Failure:
+    {
+      "success": false,
+      "message": "No portfolio data found"
+    }
+Dependencies:
+  fetchPortfolioData: Fetches portfolio data from the database.
+  getHistoricalStockPrice: Fetches historical stock prices.
+
+---
+
+Portfolio Routes (portfolio.js)
+
+GET /details
+Description: Fetches detailed portfolio data, including live stock prices.
+Request Parameters: None.
+Response:
+  Success:
+    [
+      {
+        "stock_symbol": "AAPL",
+        "company_name": "Apple Inc.",
+        "sector": "Technology",
+        "purchase_datetime": "2025-07-01T10:00:00Z",
+        "qty": 10,
+        "purchase_price": 150,
+        "transaction_type": "BUY",
+        "current_price": 155
+      }
+    ]
+  Failure:
+    {
+      "error": "Failed to fetch portfolio data"
+    }
+Dependencies:
+  fetchPortfolioData: Fetches portfolio data from the database.
+  getPricesinPortfolio: Fetches live prices for stocks in the portfolio.
+
+GET /InPortfolio/:stockSymbol
+Description: Checks if a specific stock is in the portfolio.
+Request Parameters:
+  stockSymbol: The stock symbol to check.
+Response:
+  Success:
+    {
+      "inPortfolio": true,
+      "stockSymbol": "AAPL"
+    }
+  Failure:
+    {
+      "error": "Failed to check stock in portfolio"
+    }
+
+---
+
+Transaction Routes (transaction.js)
+
+POST /buy
+Description: Buys a stock and adds it to the portfolio.
+Request Body:
+  {
+    "stock_symbol": "AAPL",
+    "qty": 10,
+    "cost": 150
+  }
+Response:
+  Success:
+    {
+      "message": "Stock purchased successfully",
+      "transactionId": 123
+    }
+  Failure:
+    {
+      "error": "Failed to buy stock"
+    }
+
+POST /sell
+Description: Sells a stock from the portfolio.
+Request Body:
+  {
+    "stock_symbol": "AAPL",
+    "qty": 5,
+    "cost": 155
+  }
+Response:
+  Success:
+    {
+      "message": "Stock sold successfully",
+      "sold_qty": 5,
+      "remaining_holdings": 5
+    }
+  Failure:
+    {
+      "error": "Failed to sell stock"
+    }
+
+GET /details
+Description: Fetches all transaction details.
+Request Parameters: None.
+Response:
+  Success:
+    [
+      {
+        "stock_symbol": "AAPL",
+        "company_name": "Apple Inc.",
+        "sector": "Technology",
+        "type": "BUY",
+        "qty": 10,
+        "cost": 150,
+        "transaction_datetime": "2025-07-01T10:00:00Z"
+      }
+    ]
+  Failure:
+    {
+      "error": "Failed to fetch transactions"
+    }
+
+GET /liveprice/:stockIdentifier
+Description: Fetches the live price of a stock.
+Request Parameters:
+  stockIdentifier: Partial or full stock symbol or company name.
+Response:
+  Success:
+    {
+      "stockSymbol": "AAPL",
+      "companyName": "Apple Inc.",
+      "sector": "Technology",
+      "price": 155,
+      "searchTerm": "AAPL",
+      "matchType": "partial"
+    }
+  Failure:
+    {
+      "error": "Stock not found in database",
+      "message": "No stocks matching 'XYZ' found in our portfolio system"
+    }
