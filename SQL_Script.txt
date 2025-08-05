@@ -70,8 +70,8 @@ INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HDFCLIFE', 'HDFC
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('SBILIFE', 'SBI Life Insurance', 'Financials');
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('BAJAJFINSV', 'Bajaj Finserv', 'Financials');
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('CIPLA', 'Cipla', 'Pharmaceuticals');
-INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DIVISLAB', 'Divi's Laboratories', 'Pharmaceuticals');
-INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DRREDDY', 'Dr. Reddy's Labs', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DIVISLAB', 'Divis Laboratories', 'Pharmaceuticals');
+INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('DRREDDY', 'Dr. Reddys Labs', 'Pharmaceuticals');
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ADANIENT', 'Adani Enterprises', 'Conglomerate');
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('ADANIPORTS', 'Adani Ports', 'Logistics');
 INSERT INTO stock (stock_symbol, company_name, sector) VALUES ('HEROMOTOCO', 'Hero MotoCorp', 'Automobile');
