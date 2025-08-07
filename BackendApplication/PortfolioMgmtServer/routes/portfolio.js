@@ -30,6 +30,7 @@ async function fetchPortfolioData() {
     await connection.end();
   }
 }
+
 async function getPricesinPortfolio() {
   const connection = await connectToDatabase();
   try {
@@ -57,8 +58,6 @@ async function getPricesinPortfolio() {
   }
   
 }
-
-
 
 router.get('/details', async function(req, res) {
   try {

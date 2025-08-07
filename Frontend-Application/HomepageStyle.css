@@ -5,7 +5,7 @@ body {
 }
 
 /* Navigation Bar */
-nav.navbar {
+.navbar {
   background-color: #d32f2f;
   padding: 20px 40px;
   display: flex;
@@ -14,12 +14,12 @@ nav.navbar {
   color: white;
 }
 
-nav.navbar .nav-buttons {
+.navbar .nav-buttons {
   display: flex;
   gap: 30px;
 }
 
-nav.navbar .nav-buttons button {
+.navbar .nav-buttons button {
   background: none;
   border: none;
   color: #fff;
@@ -27,7 +27,7 @@ nav.navbar .nav-buttons button {
   cursor: pointer;
 }
 
-nav.navbar .nav-buttons button:hover {
+.navbar .nav-buttons button:hover {
   text-decoration: underline;
 }
 
@@ -53,7 +53,6 @@ nav.navbar .nav-buttons button:hover {
   color: #222;
 }
 
-/* Holding Cards */
 .holding-card {
   background-color: #ffffff;
   border-radius: 10px;
@@ -90,25 +89,15 @@ nav.navbar .nav-buttons button:hover {
   font-weight: bold;
 }
 
-/* Main Content */
+/* Content Area */
 .content {
   flex: 1;
   padding: 2rem;
   background-color: #fff;
+  overflow-y: auto;
 }
 
-.content h1 {
-  font-size: 28px;
-  color: #333;
-  margin-top: 0;
-}
-
-.content p {
-  font-size: 15px;
-  color: #555;
-}
-
-/* Charts Section */
+/* Charts */
 .charts-section {
   padding: 20px;
   background-color: #fff;
@@ -132,54 +121,35 @@ nav.navbar .nav-buttons button:hover {
   justify-content: center;
 }
 
+/* Dashboard (Stats + Transactions) */
+.dashboard-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.dashboard-content {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Transactions */
 .recent-transactions {
-  flex: 1 1 60%;        
+  flex: 1 1 60%;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-
-.stats-grid {
-  display: grid;
-  gap: 15px;
-  justify-content: end;
-  margin-top: 10px;
-  flex: 1 1 35%;       
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.stat-box {
-  background-color: #fafafa;
-  border: 1px solid #ddd;
-  border-radius: 15px;
-  padding: 10px;
-  text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-}
-
-.stat-box h3 {
-  font-size: 12px; /* smaller heading */
-  margin-bottom: 8px;
-  color: #333;
-}
-
-.stat-box p {
-  font-size: 14px; /* smaller value */
-  font-weight: bold;
-  color: #007bff;
-}
-
 
 .transactions-table {
-  width: 100%;             /* take full width of its flex item */
-  max-width: 650px;        /* limit max width so it's not huge */
-  flex: 1 1 60%;           /* let it take ~60% of the space */
+  width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
   font-size: 14px;
-  background-color: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
-
 
 .transactions-table th,
 .transactions-table td {
@@ -194,26 +164,35 @@ nav.navbar .nav-buttons button:hover {
   color: #444;
 }
 
-.transactions-table tr:last-child td {
-  border-bottom: none;
-}
-
 .transactions-table td {
   color: #333;
 }
 
-.dashboard-section {
-  max-width: 1100px;       
-  margin: 0 auto;        
-  padding: 0 20px;         
+/* Stats */
+.stats-grid {
+  flex: 1 1 35%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
 }
 
-
-.dashboard-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap; 
-  gap: 2px; 
+.stat-box {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
+.stat-box h3 {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.stat-box p {
+  font-size: 14px;
+  font-weight: bold;
+  color: #007bff;
+}
